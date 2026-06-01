@@ -1,0 +1,311 @@
+<!doctype html>
+<html>
+  <head>
+    <title>shoestream</title>
+    <style>
+      html {
+        background-color: linen;
+        font-family: sans-serif;
+      }
+      @keyframes curcubeu {
+        0% {
+          color: rgb(64, 23, 70);
+        }
+        33% {
+          color: rgb(183, 111, 250);
+        }
+        66% {
+          color: rgb(235, 94, 85);
+        }
+        100% {
+          color: rgb(64, 23, 70);
+        }
+      }
+      .box {
+        border: 3px solid rgb(183, 111, 250);
+        width: 90%;
+        max-width: 400px;
+        margin: auto;
+        padding: 20px;
+        text-align: center;
+        border-radius: 15px;
+        background-color: rgb(245, 212, 237);
+      }
+
+      .box h1 {
+        color: rgb(64, 23, 70);
+        font-size: clamp(30px, 4vw, 50px);
+        margin: 0;
+        animation: curcubeu 6s linear infinite;
+      }
+      .pozab {
+        border: 3px solid rgb(183, 111, 250);
+        width: 95%;
+        max-width: 800px;
+        height: auto;
+        aspect-ratio: 2 / 1;
+        margin: auto;
+        margin-top: 20px;
+        border-radius: 15px;
+        overflow: hidden;
+      }
+
+      .pozab img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+      }
+      .small-row {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        width: 95%;
+        max-width: 800px;
+        margin: auto;
+      }
+
+      .pozab2 {
+        border: 3px solid rgb(183, 111, 250);
+        flex: 1;
+        max-width: 245px;
+        height: auto;
+        aspect-ratio: 300 / 180;
+        border-radius: 15px;
+        margin-top: 20px;
+        overflow: hidden;
+      }
+      .pozab2 img,
+      .small-row img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+      }
+      .small-row img:hover {
+        opacity: 50%;
+      }
+      .shoe-menu,
+      .login,
+      .marimi {
+        width: 220px;
+        padding: 15px;
+        border: 3px solid rgb(183, 111, 250);
+        border-radius: 15px;
+        background-color: rgb(245, 212, 237);
+        box-sizing: border-box;
+      }
+      .shoe-menu {
+        position: absolute;
+        top: 20px;
+        left: 60px;
+      }
+
+      .login {
+        position: absolute;
+        top: 20px;
+        right: 60px;
+      }
+
+      .marimi {
+        position: absolute;
+        top: 600px;
+        left: 60px;
+      }
+      .shoe-menu ul,
+      .login ul,
+      .marimi ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .shoe-menu li,
+      .login li,
+      .marimi li {
+        padding: 10px;
+        margin: 5px 0;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .shoe-menu li:hover,
+      .login li:hover,
+      .marimi li:hover {
+        background-color: rgb(183, 111, 250);
+        color: white;
+      }
+      .theme-btn1 {
+        background: none;
+        border: none;
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+        width: 100%;
+        text-align: left;
+        padding: 0;
+      }
+      html:has(.theme-btn1:focus) .box,
+      html:has(.theme-btn1:focus) .shoe-menu,
+      html:has(.theme-btn1:focus) .login,
+      html:has(.theme-btn1:focus) .marimi {
+        background-color: #222;
+        border-color: #555;
+      }
+      html:has(.theme-btn1:focus) {
+        background-color: #121212;
+        color: white;
+      }
+      .theme-btn2 {
+        background: none;
+        border: none;
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+        width: 100%;
+        text-align: left;
+        padding: 0;
+      }
+
+      html:has(.theme-btn2:focus) .box,
+      html:has(.theme-btn2:focus) .shoe-menu,
+      html:has(.theme-btn2:focus) .login,
+      html:has(.theme-btn2:focus) .marimi {
+        background-color: rgb(245, 212, 237);
+        border-color: rgb(183, 111, 250);
+      }
+      html:has(.theme-btn2:focus) {
+        background-color: linen;
+        color: black;
+      }
+      @media screen and (max-width: 1200px) {
+        .shoe-menu,
+        .login,
+        .marimi {
+          position: static;
+          width: 90%;
+          max-width: 500px;
+          margin: 20px auto;
+        }
+      }
+      @media screen and (max-width: 768px) {
+        .small-row {
+          flex-direction: column;
+          align-items: center;
+          gap: 0px;
+        }
+        .pozab2 {
+          width: 100%;
+          max-width: 400px;
+        }
+        .shoe-menu ul,
+        .login ul,
+        .marimi ul {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .shoe-menu li,
+        .login li,
+        .marimi li {
+          width: 100%;
+          text-align: center;
+        }
+      }
+      @media screen and (min-width: 2540px) {
+        .pozab,
+        .small-row {
+          max-width: 1100px;
+        }
+
+        .pozab2 {
+          max-width: 340px;
+        }
+
+        .shoe-menu {
+          left: 120px;
+        }
+        .login {
+          right: 120px;
+        }
+        .marimi {
+          left: 120px;
+          top: 750px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="box">
+      <h1>Shoestream</h1>
+    </div>
+    <div class="pozab">
+      <img
+        src="ChatGPT Image Mar 11, 2026, 05_49_33 PM.png"
+        alt="nike x kendrick concept"
+      />
+    </div>
+    <div class="small-row">
+      <div class="pozab2">
+        <img src="orangetimbsprofile.webp" />
+      </div>
+      <div class="pozab2">
+        <img src="83485205b084a9cb0cbe93923e179bc1.webp" />
+      </div>
+      <div class="pozab2">
+        <img src="new-balance-992-nb1-customization-0002.webp" />
+      </div>
+    </div>
+    <div class="small-row">
+      <div class="pozab2">
+        <img src="s-l400.webp" />
+      </div>
+      <div class="pozab2">
+        <img src="reebok-shoes-red-heart-black-pineapples-134459363.webp" />
+      </div>
+      <div class="pozab2">
+        <img src="25-11011442-11-1.webp" />
+      </div>
+    </div>
+    <div class="shoe-menu">
+      <ul>
+        <li>Timbs</li>
+        <li>Nike</li>
+        <li>Jordan</li>
+        <li>Adidas</li>
+        <li>New balance</li>
+        <li>Boss</li>
+        <li>Under Armour</li>
+        <li>Reebok</li>
+        <li>Puma</li>
+        <li>Vans</li>
+        <li>Skechers</li>
+        <li>Fila</li>
+      </ul>
+    </div>
+    <div class="login">
+      <ul>
+        <li>Profile</li>
+        <li>Login</li>
+        <li>Signup</li>
+        <li>Copyright law</li>
+        <li>Policy</li>
+        <li><button class="theme-btn1">Theme1</button></li>
+        <li><button class="theme-btn2">Theme2</button></li>
+      </ul>
+    </div>
+    <div class="marimi">
+      <ul>
+        <li>37</li>
+        <li>38/US 6</li>
+        <li>39/US 7</li>
+        <li>40</li>
+        <li>41/US 8</li>
+        <li>42</li>
+        <li>43/US 9</li>
+      </ul>
+    </div>
+  </body>
+</html>
